@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Yosen Lin</title>
 <meta name="description" content="Yosen Lin: MS ECE at CMU. GPU performance, parallel computing, LLM inference and systems software.">
-<link rel="stylesheet" href="style.css?v=25">
+<link rel="stylesheet" href="style.css?v=26">
 </head>
 <body>
 <div class="layout">
@@ -53,7 +53,7 @@
         <h3>M.S., Electrical &amp; Computer Engineering</h3>
         <div class="org">Carnegie Mellon University · Pittsburgh, PA</div>
         <ul>
-          <li>Coursework: Computer Systems, Computer Architecture, Parallel Programming, Machine Learning Systems, FPGA</li>
+          <li>Coursework: Machine Learning Systems, Computer Architecture, Parallel Programming, FPGA</li>
         </ul>
       </div>
     </div>
@@ -80,9 +80,9 @@
         <h3>Software Engineer Intern</h3>
         <div class="org"><a href="https://www.realtek.com/en/">Realtek Semiconductor Corp.</a> · Hsinchu, Taiwan</div>
         <ul>
-          <li>Built boot-time profiling and UART log analysis tooling for ARM64 Linux, cutting measurement variance by 85% (6s to 0.9s) to enable automated boot-regression detection.</li>
-          <li>Profiled 800+ kernel initcalls and found Networking and UART/Serial to be the top two contributors to the boot critical path.</li>
-          <li>Built an end-to-end Jenkins/Gerrit CI pipeline with LLM-based patch review plus automated build and boot validation on an ARM64 SoC, reducing the patch-to-boot-result workflow to 2 manual actions.</li>
+          <li>Built an end-to-end Jenkins/Gerrit CI pipeline integrating LLM-based patch review with automated build and boot validation on ARM64-based embedded SoC platform, cutting the patch-to-boot-result workflow from fully manual to just 2 manual actions.</li>
+          <li>Developed boot-time profiling and UART log analysis tooling for ARM64 Linux, reducing measurement variance by 85% (6s to 0.9s) to enable reliable automated boot-regression detection.</li>
+          <li>Profiled 800+ kernel initcalls to identify Networking and UART/Serial as the top two contributors to boot-time critical path, narrowing optimization focus to a small set of high-impact subsystems.</li>
         </ul>
       </div>
     </div>
@@ -93,9 +93,9 @@
         <h3>Graduate Research Assistant</h3>
         <div class="org"><a href="https://www.cmu.edu/ece/nexus/">NEXUS Research Group, CMU</a> · Pittsburgh, PA</div>
         <ul>
-          <li>Developed cooperative CUDA kernels with grid-wide synchronization for color-parallel Gibbs sampling on a Blackwell GPU, scaling to 1M+ spins.</li>
-          <li>Isolated sync overhead with barrier-injection linear regression: grid-sync reaches ~25% of sweep time at 10K spins and fades toward the bandwidth-bound limit at 1M+.</li>
-          <li>Showed the workload is memory bound via roofline analysis and Nsight Compute/Systems, contributing the GPU bottleneck decomposition to a cross-platform performance study.</li>
+          <li>Developed and optimized cooperative CUDA kernels for color-parallel Gibbs sampling on Blackwell GPU, scaling to 1M+ spins.</li>
+          <li>Isolated synchronization overhead via barrier-injection linear regression, showing grid-sync cost reaches ~25% of sweep time at 10K spins but diminishes toward the bandwidth-bound limit at 1M+ spins, guiding kernel scheduling at scale.</li>
+          <li>Characterized GPU Ising workloads as memory bound via roofline analysis and Nsight Compute/Systems profiling across topologies and precisions, contributing the GPU bottleneck decomposition to a cross-platform performance study.</li>
         </ul>
       </div>
     </div>
@@ -109,10 +109,11 @@
       <article class="card">
         <div class="card-top">
         <div class="card-main">
-        <h3>Scalable DLRM Inference across GPUs and CPU Memory</h3>
+        <h3>Scalable DLRM Inference Engine</h3>
           <div class="date">Nov 2026 – Present · <span class="status wip">In progress</span></div>
           <p>Recommendation models have embedding tables too big for a single GPU. This project spreads inference across multiple GPUs and host CPU memory, so models that would normally run out of memory can still be served at scale.</p>
-          <ul class="tags"><li>CUDA</li><li>C++</li><li>Parallel Programming</li></ul>
+          <div class="stats"><div><b>31&times;</b><span>less PCIe traffic (zero cache)</span></div></div>
+          <ul class="tags"><li>CUDA</li><li>C++</li><li>OpenMP</li><li>AVX2</li></ul>
           <a href="https://y00628.github.io/dlrm-hetero-inference/">Website →</a> · <a href="https://github.com/y00628/dlrm-hetero-inference">Source →</a>
         </div>
         <figure class="card-fig dag">
@@ -123,6 +124,13 @@
           <figcaption>Hybrid model/data parallel</figcaption>
         </figure>
         </div>
+      <details>
+          <summary>Details</summary>
+          <ul>
+            <li>Built CPU-GPU tiered embedding inference with hot-row caching in VRAM and AVX2 partial pooling of cold rows on CPU, reducing PCIe traffic by 31x at zero cache.</li>
+            <li>Extending to end-to-end CTR inference with a cuBLAS dense stage and table-wise multi-GPU sharding via NCCL all-to-all, targeting throughput scaling to 8 GPUs.</li>
+          </ul>
+        </details>
       </article>
 
       <article class="card">
@@ -167,9 +175,9 @@
         <details>
           <summary>Details</summary>
           <ul>
-            <li>Scaled schedule search with graph-cut decomposition, reducing solver wall time by 88% (43s to 5s) with no loss in schedule quality.</li>
-            <li>Fused MatMul&rarr;Pointwise chains with in-situ output activation reuse, keeping intermediates in fast memory and admitting fusion candidates the baseline wrongly pruned.</li>
-            <li>Designed a retain-aware DP that jointly chooses fusion boundaries and which tensors stay resident, contributing ~25% latency reduction on memory-bound benchmarks within a combined 35.8% end-to-end improvement.</li>
+            <li>Scaled schedule search for large DNN operator graphs with graph-cut decomposition, reducing solver wall time by 88% (43s to 5s) with no loss in schedule quality.</li>
+            <li>Fused MatMul&rarr;Pointwise chains with in-situ output activation reuse (ISOA), keeping intermediate activations in fast memory instead of spilling them, which admitted fusion candidates the baseline had wrongly pruned.</li>
+            <li>Designed a retain-aware DP over the graph&rsquo;s execution order that jointly chose fusion boundaries and which tensors to keep resident between subgraphs, contributing ~25% latency reduction on memory-bound benchmarks within a combined 35.8% end-to-end improvement.</li>
           </ul>
         </details>
         <a href="dag-scheduler-report.pdf">Report (PDF) →</a> · <a href="dag-scheduler-poster.pdf">Poster (PDF) →</a> · <a href="https://github.com/y00628/mlsys-dag-scheduler">Source →</a>
@@ -253,31 +261,8 @@
   <section id="skills">
     <h2>Skills</h2>
     <div class="skills">
-
       <article class="card skill">
-        <h3>Languages</h3>
-        <ul>
-          <li>C</li>
-          <li>C++</li>
-          <li>Python</li>
-          <li>Bash</li>
-        </ul>
-      </article>
-
-      <article class="card skill">
-        <h3>Systems</h3>
-        <ul>
-          <li>Linux Kernel</li>
-          <li>ARM64</li>
-          <li>Multithreading</li>
-          <li>Synchronization</li>
-          <li>Lock-Free Programming</li>
-          <li>Memory Management</li>
-        </ul>
-      </article>
-
-      <article class="card skill">
-        <h3>ML Systems</h3>
+        <h3>ML Systems &amp; Compilers</h3>
         <ul>
           <li>PyTorch</li>
           <li>TensorFlow</li>
@@ -288,57 +273,65 @@
       </article>
 
       <article class="card skill">
-        <h3>Parallel Programming</h3>
+        <h3>Performance Modeling</h3>
         <ul>
-          <li>CUDA</li>
-          <li>OpenMP</li>
-          <li>MPI</li>
-          <li>SIMD (ISPC)</li>
-        </ul>
-      </article>
-
-      <article class="card skill">
-        <h3>Profiling &amp; Performance</h3>
-        <ul>
-          <li>Nsight Systems</li>
-          <li>Nsight Compute</li>
-          <li>Linux perf</li>
-          <li>GDB</li>
           <li>Roofline Analysis</li>
           <li>Workload Characterization</li>
-          <li>UART Log Analysis</li>
-        </ul>
-      </article>
-
-      <article class="card skill">
-        <h3>Hardware</h3>
-        <ul>
-          <li>RISC-V</li>
-          <li>SystemVerilog</li>
-          <li>RTL Design</li>
-          <li>Vitis HLS</li>
-          <li>Pipelining</li>
-          <li>Caches</li>
-          <li>Memory Hierarchy</li>
-          <li>Branch Prediction</li>
-          <li>Out-of-Order Execution</li>
-        </ul>
-      </article>
-
-      <article class="card skill">
-        <h3>Simulation</h3>
-        <ul>
           <li>gem5</li>
           <li>SystemC</li>
         </ul>
       </article>
 
       <article class="card skill">
-        <h3>Build &amp; CI</h3>
+        <h3>Parallel Programming</h3>
         <ul>
-          <li>Jenkins</li>
-          <li>Gerrit</li>
+          <li>CUDA</li>
+          <li>NCCL</li>
+          <li>OpenMP</li>
+          <li>MPI</li>
+          <li>SIMD (AVX2, ISPC)</li>
+        </ul>
+      </article>
+
+      <article class="card skill">
+        <h3>Profiling</h3>
+        <ul>
+          <li>Nsight Compute</li>
+          <li>Nsight Systems</li>
+          <li>Linux perf</li>
+        </ul>
+      </article>
+
+      <article class="card skill">
+        <h3>Microarchitecture</h3>
+        <ul>
+          <li>Memory Hierarchy</li>
+          <li>Pipelining</li>
+          <li>Branch Prediction</li>
+          <li>RISC-V</li>
+        </ul>
+      </article>
+
+      <article class="card skill">
+        <h3>Hardware Design</h3>
+        <ul>
+          <li>SystemVerilog</li>
+          <li>RTL Design</li>
+          <li>Vitis HLS</li>
+          <li>Out-of-Order (OoO) Execution</li>
+        </ul>
+      </article>
+
+      <article class="card skill">
+        <h3>Languages &amp; Tools</h3>
+        <ul>
+          <li>C++</li>
+          <li>C</li>
+          <li>Python</li>
+          <li>Bash</li>
           <li>Git</li>
+          <li>Linux</li>
+          <li>Jenkins</li>
         </ul>
       </article>
     </div>
