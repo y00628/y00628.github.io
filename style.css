@@ -155,3 +155,9 @@ main > section > h2 { font-size: 1.5rem; text-transform: none; letter-spacing: -
 
 .dag .de.dash { stroke-dasharray: 4 3; stroke-width: 1.4; opacity: .8; }
 .dag .lb4 { fill: var(--muted); font: 700 8px -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, system-ui, sans-serif; letter-spacing: .06em; text-transform: uppercase; }
+
+/* project highlights */
+.stats { display: grid; grid-template-columns: repeat(2, max-content); justify-content: start; gap: 6px 28px; margin: 0 0 12px; }
+.stats > div { display: flex; align-items: baseline; gap: 6px; }
+.stats b { font-size: 1.05rem; font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+.stats span { font-size: 13px; color: var(--muted); }

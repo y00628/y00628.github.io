@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Yosen Lin</title>
 <meta name="description" content="Yosen Lin: MS ECE at CMU. GPU performance, parallel computing, LLM inference and systems software.">
-<link rel="stylesheet" href="style.css?v=21">
+<link rel="stylesheet" href="style.css?v=24">
 </head>
 <body>
 <div class="layout">
@@ -138,6 +138,7 @@
         <h3>DAG Operator Fusion Scheduler</h3>
           <div class="date">Feb 2026 – May 2026 · <span class="status done">Completed</span></div>
           <p>In deep neural networks, shuffling data between fast memory and DRAM often costs more than the math itself. This scheduler decides which operators to fuse and which tensors to keep close, slashing data movement across large DNN graphs.</p>
+          <div class="stats"><div><b>&minus;88%</b><span>solver wall time</span></div><div><b>&minus;35.8%</b><span>end-to-end latency</span></div></div>
           <ul class="tags"><li>C++</li><li>Operator Fusion</li><li>Graph Scheduling</li><li>DNN Dataflow</li></ul>
         </div>
         <figure class="card-fig dag">
@@ -169,6 +170,7 @@
         <h3>Power-Efficient RV32I Pipelined Processor</h3>
           <div class="date">Jan 2026 – Apr 2026 · <span class="status done">Completed</span></div>
           <p>A 7-stage pipelined RISC-V CPU in SystemVerilog, optimized for both performance and performance-per-watt.</p>
+          <div class="stats"><div><b>+26%</b><span>geomean IPC</span></div><div><b>99.8% &rarr; 35%</b><span>JALR mispredicts (FFT)</span></div><div><b>+45%</b><span>MIPS/Watt</span></div><div><b>+60%</b><span>clock frequency</span></div></div>
           <ul class="tags"><li>SystemVerilog</li><li>RTL Design</li><li>C</li></ul>
         </div>
         <figure class="card-fig dag">
@@ -205,6 +207,7 @@
         <h3>Dynamic Memory Allocator</h3>
           <div class="date">Oct 2025 – Nov 2025 · <span class="status done">Completed</span></div>
           <p>A from-scratch 64-bit <code>malloc</code>/<code>free</code> in C, tuned for memory utilization and throughput.</p>
+          <div class="stats"><div><b>74.5%</b><span>utilization</span></div><div><b>6,705</b><span>Kops throughput</span></div><div><b>+24%</b><span>utilization vs implicit list</span></div></div>
           <ul class="tags"><li>C</li><li>GDB</li><li>Memory Management</li></ul>
         </div>
         <figure class="card-fig">
