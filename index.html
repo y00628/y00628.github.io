@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Yosen Lin</title>
 <meta name="description" content="Yosen Lin: MS ECE at CMU. GPU performance, parallel computing, LLM inference and systems software.">
-<link rel="stylesheet" href="style.css?v=31">
+<link rel="stylesheet" href="style.css?v=32">
 </head>
 <body>
 <div class="layout">
@@ -130,10 +130,11 @@
       <article class="card">
         <div class="card-top">
         <div class="card-main">
-        <h3>FPGA DRAM Bandwidth Study on the Ultra96-V2</h3>
+        <h3>FPGA Batch-1 FC Layer Accelerator</h3>
           <div class="date">Oct 2026 – Present · <span class="status wip">In progress</span></div>
-          <p>LLM decoding is limited by memory bandwidth, not compute. This project pushes an Ultra96-V2 FPGA toward its DRAM limit on a large fully connected layer and measures what actually moves the needle: memory access settings, clock speed, port configuration and weight precision.</p>
-          <ul class="tags"><li>Vitis HLS</li><li>C++</li><li>FPGA</li></ul>
+          <p>A batch-1 LLM decode step is a matrix-vector product, so its speed is set by memory, not math. I built that layer on an Ultra96-V2 FPGA, measured it across weight precisions and AXI port widths, and found where the DRAM wall is. A simple bandwidth model explains every point.</p>
+          <div class="stats"><div><b>57%</b><span>of LPDDR4 peak: the DRAM wall</span></div><div><b>&lt;8%</b><span>bandwidth model error</span></div><div><b>7.19 ms</b><span>read-probe = full kernel</span></div></div>
+          <ul class="tags"><li>Vitis HLS</li><li>C++</li><li>Python</li></ul>
         </div>
         <figure class="card-fig dag">
           <svg viewBox="0 0 320 158" role="img" aria-label="Diagram of an FPGA kernel reading a large weight matrix from LPDDR4 DRAM. Data flows from the DRAM through the DDR controller and two AXI ports into a fully connected layer kernel in the FPGA fabric, which computes y equals W x. Settings being swept are clock speed, burst length, port configuration and weight precision.">
@@ -143,6 +144,14 @@
           <figcaption>Streaming weights from DRAM</figcaption>
         </figure>
         </div>
+      <details>
+          <summary>Details</summary>
+          <ul>
+            <li>Characterized a batch-1 LLM decode-step FC layer on Ultra96-V2 across weight precisions and AXI port widths, locating a DRAM wall at 57% of LPDDR4 peak with a bandwidth model predicting all points within 8%.</li>
+            <li>Wrote a compute-free HLS read-probe kernel that matched the full kernel&rsquo;s 7.19 ms latency, proving the limit lies in the memory path rather than compute; built the model-fit tool and a concurrent ARM-traffic host mode.</li>
+            <li>Mapped the accuracy-latency trade-off across weight precisions by measuring quantization error on a real Llama-2-7B matrix.</li>
+          </ul>
+        </details>
       </article>
 
       <article class="card">
