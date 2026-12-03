@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Yosen Lin</title>
 <meta name="description" content="Yosen Lin: MS ECE at CMU. GPU performance, parallel computing, LLM inference and systems software.">
-<link rel="stylesheet" href="style.css?v=36">
+<link rel="stylesheet" href="style.css?v=37">
 </head>
 <body>
 <div class="layout">
@@ -67,33 +67,41 @@
 
   <section id="experience">
     <h2>Work &amp; Research</h2>
+    <div class="projects">
 
-    <div class="item">
-      <div class="when">Jul – Aug 2026</div>
-      <div>
-        <h3>Software Engineer Intern</h3>
-        <div class="org"><a href="https://www.realtek.com/en/">Realtek Semiconductor Corp.</a> · Hsinchu, Taiwan</div>
-        <ul>
-          <li>Built an end-to-end Jenkins/Gerrit CI pipeline integrating LLM-based patch review with automated build and boot validation on ARM64-based embedded SoC platform, cutting the patch-to-boot-result workflow from fully manual to just 2 manual actions.</li>
-          <li>Developed boot-time profiling and UART log analysis tooling for ARM64 Linux, reducing measurement variance by 85% (6s to 0.9s) to enable reliable automated boot-regression detection.</li>
-          <li>Profiled 800+ kernel initcalls to identify Networking and UART/Serial as the top two contributors to boot-time critical path, narrowing optimization focus to a small set of high-impact subsystems.</li>
-        </ul>
-      </div>
+      <article class="card">
+        <h3>Software Engineer Intern, <a href="https://www.realtek.com/en/">Realtek Semiconductor Corp.</a></h3>
+        <div class="date">Jul &ndash; Aug 2026 &middot; Hsinchu, Taiwan</div>
+        <p>Built boot-time profiling and CI tooling that makes ARM64 Linux boot regressions measurable and automatic.</p>
+        <div class="stats"><div><b>&minus;85%</b><span>measurement variance (6s &rarr; 0.9s)</span></div><div><b>800+</b><span>kernel initcalls profiled</span></div><div><b>2</b><span>manual actions in the CI flow</span></div></div>
+        <ul class="tags"><li>C</li><li>Python</li><li>Jenkins</li></ul>
+        <details>
+          <summary>Details</summary>
+          <ul>
+            <li>Reduced measurement variance by 85% (6s to 0.9s) with boot-time profiling and UART log analysis tooling for ARM64 Linux, enabling reliable automated boot-regression detection.</li>
+            <li>Profiled 800+ kernel initcalls to identify Networking and UART/Serial as the top two contributors to the boot-time critical path, narrowing optimization focus to a small set of high-impact subsystems.</li>
+            <li>Built an end-to-end Jenkins/Gerrit CI pipeline integrating LLM-based patch review with automated build and boot validation on an ARM64-based embedded SoC platform, cutting the patch-to-boot-result workflow from fully manual to just 2 manual actions.</li>
+          </ul>
+        </details>
+      </article>
+
+      <article class="card">
+        <h3>Graduate Research Assistant, <a href="https://www.cmu.edu/ece/nexus/">NEXUS Research Group, CMU</a></h3>
+        <div class="date">Jan &ndash; May 2026 &middot; Pittsburgh, PA</div>
+        <p>Optimized cooperative CUDA kernels for Gibbs sampling on a Blackwell GPU and traced what limits them as problems scale.</p>
+        <div class="stats"><div><b>1M+</b><span>spins scaled</span></div><div><b>~25%</b><span>sweep time in grid-sync at 10K spins</span></div></div>
+        <ul class="tags"><li>CUDA</li><li>Nsight Compute</li><li>Nsight Systems</li></ul>
+        <details>
+          <summary>Details</summary>
+          <ul>
+            <li>Characterized GPU Ising workloads as memory-bound via roofline analysis and Nsight Compute/Systems profiling across topologies and precisions, contributing the GPU bottleneck decomposition to a cross-platform performance study.</li>
+            <li>Isolated synchronization overhead via barrier-injection linear regression, showing grid-sync cost reaches ~25% of sweep time at 10K spins but diminishes toward the bandwidth-bound limit at 1M+ spins, guiding kernel scheduling at scale.</li>
+            <li>Developed and optimized cooperative CUDA kernels for color-parallel Gibbs sampling on Blackwell GPU, scaling to 1M+ spins.</li>
+          </ul>
+        </details>
+      </article>
+
     </div>
-
-    <div class="item">
-      <div class="when">Jan – May 2026</div>
-      <div>
-        <h3>Graduate Research Assistant</h3>
-        <div class="org"><a href="https://www.cmu.edu/ece/nexus/">NEXUS Research Group, CMU</a> · Pittsburgh, PA</div>
-        <ul>
-          <li>Developed and optimized cooperative CUDA kernels for color-parallel Gibbs sampling on Blackwell GPU, scaling to 1M+ spins.</li>
-          <li>Isolated synchronization overhead via barrier-injection linear regression, showing grid-sync cost reaches ~25% of sweep time at 10K spins but diminishes toward the bandwidth-bound limit at 1M+ spins, guiding kernel scheduling at scale.</li>
-          <li>Characterized GPU Ising workloads as memory bound via roofline analysis and Nsight Compute/Systems profiling across topologies and precisions, contributing the GPU bottleneck decomposition to a cross-platform performance study.</li>
-        </ul>
-      </div>
-    </div>
-
   </section>
 
   <section id="projects">
@@ -113,7 +121,7 @@
         <figure class="card-fig dag">
           <svg viewBox="0 0 320 146" role="img" aria-label="Diagram of single-GPU recommendation-model inference with tiered embeddings. Cold embedding rows stay in host memory and are partially pooled on the CPU with AVX2, and only the pooled result crosses PCIe. Hot rows are cached in GPU memory. On the GPU, the pooled results merge with the hot-row lookups, then flow through feature interaction and an MLP to produce a click prediction.">
             <defs><marker id="dl2-ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path class="ah" d="M0,0 L8,4 L0,8z"/></marker></defs>
-            <rect class="stg" x="4" y="4" width="312" height="46" rx="10"/><text class="lb4" x="310" y="15" text-anchor="end">host cpu</text><rect class="stg" x="4" y="68" width="312" height="74" rx="10"/><text class="lb4" x="310" y="79" text-anchor="end">gpu</text><rect class="dn pw" x="10" y="12" width="68" height="30" rx="7"/><text class="dl pwt" style="font-size:9px;" x="44.0" y="22.0" text-anchor="middle" dominant-baseline="central">Cold rows</text><text class="dl pwt" style="font-size:8px;font-weight:500;" x="44.0" y="33.0" text-anchor="middle" dominant-baseline="central">host DRAM</text><path class="de th" d="M78,27 H90" marker-end="url(#dl2-ah)"/><rect class="dn pw" x="92" y="12" width="78" height="30" rx="7"/><text class="dl pwt" style="font-size:9px;" x="131.0" y="22.0" text-anchor="middle" dominant-baseline="central">AVX2</text><text class="dl pwt" style="font-size:8px;font-weight:500;" x="131.0" y="33.0" text-anchor="middle" dominant-baseline="central">partial pooling</text><rect class="dp" x="10" y="94" width="58" height="34" rx="7"/><text class="dpt" style="font-size:9px;" x="39.0" y="106.0" text-anchor="middle" dominant-baseline="central">Hot rows</text><text class="dpt" style="font-size:8px;font-weight:500;" x="39.0" y="117.0" text-anchor="middle" dominant-baseline="central">in VRAM</text><path class="de th" d="M68,111.0 H78" marker-end="url(#dl2-ah)"/><rect class="dn mm" x="80" y="94" width="40" height="34" rx="7"/><text class="dl mmt" style="font-size:9px;" x="100.0" y="111.5" text-anchor="middle" dominant-baseline="central">Pool</text><path class="de th" d="M120,111.0 H130" marker-end="url(#dl2-ah)"/><circle class="dn in" cx="140" cy="111.0" r="7.5"/><text class="dl int" style="font-size:11px" x="140" y="111.5" text-anchor="middle" dominant-baseline="central">+</text><path class="de th" d="M148,111.0 H157" marker-end="url(#dl2-ah)"/><rect class="dn mm" x="159" y="94" width="54" height="34" rx="7"/><text class="dl mmt" style="font-size:9px;" x="186.0" y="111.5" text-anchor="middle" dominant-baseline="central">Interact</text><path class="de th" d="M213,111.0 H223" marker-end="url(#dl2-ah)"/><rect class="dn mm" x="225" y="94" width="36" height="34" rx="7"/><text class="dl mmt" style="font-size:9px;" x="243.0" y="111.5" text-anchor="middle" dominant-baseline="central">MLP</text><path class="de th" d="M261,111.0 H271" marker-end="url(#dl2-ah)"/><rect class="dn in" x="273" y="101.0" width="36" height="20" rx="10"/><text class="dl int" style="font-size:9px" x="291" y="111.5" text-anchor="middle" dominant-baseline="central">CTR</text><path class="de dash" d="M140,42 V102.0" marker-end="url(#dl2-ah)"/><text class="lb2" x="147" y="62" style="font-size:8px">PCIe</text>
+            <rect class="stg" x="4" y="4" width="312" height="46" rx="10"/><text class="lb4" x="310" y="15" text-anchor="end">host cpu</text><rect class="stg" x="4" y="68" width="312" height="74" rx="10"/><text class="lb4" x="310" y="79" text-anchor="end">gpu</text><rect class="dn pw" x="10" y="12" width="68" height="30" rx="7"/><text class="dl pwt" style="font-size:9px;" x="44.0" y="22.0" text-anchor="middle" dominant-baseline="central">Cold rows</text><text class="dl pwt" style="font-size:8px;font-weight:500;" x="44.0" y="33.0" text-anchor="middle" dominant-baseline="central">host DRAM</text><path class="de th" d="M78,27 H90" marker-end="url(#dl2-ah)"/><rect class="dn pw" x="92" y="12" width="78" height="30" rx="7"/><text class="dl pwt" style="font-size:9px;" x="131.0" y="22.0" text-anchor="middle" dominant-baseline="central">AVX2</text><text class="dl pwt" style="font-size:8px;font-weight:500;" x="131.0" y="33.0" text-anchor="middle" dominant-baseline="central">partial pooling</text><rect class="dp" x="10" y="94" width="58" height="34" rx="7"/><text class="dpt" style="font-size:9px;" x="39.0" y="106.0" text-anchor="middle" dominant-baseline="central">Hot rows</text><text class="dpt" style="font-size:8px;font-weight:500;" x="39.0" y="117.0" text-anchor="middle" dominant-baseline="central">in VRAM</text><path class="de th" d="M68,111.0 H78" marker-end="url(#dl2-ah)"/><rect class="dn mm" x="80" y="94" width="40" height="34" rx="7"/><text class="dl mmt" style="font-size:9px;" x="100.0" y="111.5" text-anchor="middle" dominant-baseline="central">Pool</text><path class="de th" d="M120,111.0 H130" marker-end="url(#dl2-ah)"/><circle class="dn in" cx="140" cy="111.0" r="7.5"/><text class="dl int" style="font-size:11px" x="140" y="111.5" text-anchor="middle" dominant-baseline="central">+</text><path class="de th" d="M148,111.0 H157" marker-end="url(#dl2-ah)"/><rect class="dn mm" x="159" y="94" width="54" height="34" rx="7"/><text class="dl mmt" style="font-size:9px;" x="186.0" y="111.5" text-anchor="middle" dominant-baseline="central">Interact</text><path class="de th" d="M213,111.0 H223" marker-end="url(#dl2-ah)"/><rect class="dn mm" x="225" y="94" width="36" height="34" rx="7"/><text class="dl mmt" style="font-size:9px" x="243" y="106" text-anchor="middle" dominant-baseline="central">MLP</text><text class="dl mmt" style="font-size:7px;font-weight:500" x="243" y="117" text-anchor="middle" dominant-baseline="central">cuBLAS</text><path class="de th" d="M261,111.0 H271" marker-end="url(#dl2-ah)"/><rect class="dn in" x="273" y="101.0" width="36" height="20" rx="10"/><text class="dl int" style="font-size:9px" x="291" y="111.5" text-anchor="middle" dominant-baseline="central">CTR</text><path class="de dash" d="M140,42 V102.0" marker-end="url(#dl2-ah)"/><text class="lb2" x="147" y="62" style="font-size:8px">PCIe</text>
           </svg>
           <figcaption>CPU-GPU tiered embeddings</figcaption>
         </figure>
