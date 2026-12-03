@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Yosen Lin</title>
 <meta name="description" content="Yosen Lin: MS ECE at CMU. GPU performance, parallel computing, LLM inference and systems software.">
-<link rel="stylesheet" href="style.css?v=32">
+<link rel="stylesheet" href="style.css?v=33">
 </head>
 <body>
 <div class="layout">
@@ -105,9 +105,9 @@
         <div class="card-main">
         <h3>Scalable DLRM Inference Engine</h3>
           <div class="date">Nov 2026 – Present · <span class="status wip">In progress</span></div>
-          <p>Recommendation models have embedding tables too big for a single GPU. This project spreads inference across multiple GPUs and host CPU memory, so models that would normally run out of memory can still be served at scale.</p>
-          <div class="stats"><div><b>31&times;</b><span>less PCIe traffic (zero cache)</span></div></div>
-          <ul class="tags"><li>CUDA</li><li>C++</li><li>OpenMP</li><li>AVX2</li></ul>
+          <p>Recommendation models have embedding tables too big to keep entirely in GPU memory. This engine runs DLRM inference end to end on the GPU, caching hot embedding rows in VRAM and pooling the cold rows on the CPU, so it serves far more samples per second than a CPU-only baseline.</p>
+          <div class="stats"><div><b>18&times;</b><span>lower batch latency</span></div><div><b>31&times;</b><span>less PCIe traffic</span></div><div><b>2.6&times;</b><span>faster than CPU-only</span></div><div><b>2.1M</b><span>samples/s</span></div></div>
+          <ul class="tags"><li>CUDA</li><li>cuBLAS</li><li>C++</li><li>OpenMP</li><li>AVX2</li></ul>
           <a href="https://y00628.github.io/dlrm-hetero-inference/">Website →</a> · <a href="https://github.com/y00628/dlrm-hetero-inference">Source →</a>
         </div>
         <figure class="card-fig dag">
@@ -121,8 +121,9 @@
       <details>
           <summary>Details</summary>
           <ul>
-            <li>Built CPU-GPU tiered embedding inference with hot-row caching in VRAM and AVX2 partial pooling of cold rows on CPU, reducing PCIe traffic by 31x at zero cache.</li>
-            <li>Extending to end-to-end CTR inference with a cuBLAS dense stage and table-wise multi-GPU sharding via NCCL all-to-all, targeting throughput scaling to 8 GPUs.</li>
+            <li>Cut batch latency by 18x (17.8 ms &rarr; 0.96 ms, 2.1M samples/s) over an 8-thread AVX2 CPU baseline with end-to-end GPU DLRM inference using cuBLAS MLPs and custom embedding-pooling and feature-interaction kernels.</li>
+            <li>Reduced PCIe traffic by 31x with CPU-GPU tiered embeddings, caching hot rows in VRAM and partially pooling cold rows on CPU with AVX2, running 2.6x faster than CPU-only with no rows cached on GPU.</li>
+            <li>Benchmarked partial pooling against zero-copy tiering across cache sizes on synthetic and real Meta traces, showing zero-copy only wins once 50%+ of rows are cached in VRAM.</li>
           </ul>
         </details>
       </article>
