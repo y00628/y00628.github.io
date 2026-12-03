@@ -168,3 +168,6 @@ main > section > h2 { font-size: 1.5rem; text-transform: none; letter-spacing: -
 .facts dt { color: var(--muted); font-size: 14px; padding-top: 2px; }
 .facts dd { margin: 0; }
 @media (max-width: 560px) { .facts > div { grid-template-columns: 1fr; gap: 0; } }
+
+/* lane panels in diagrams */
+.dag .stg { fill: color-mix(in srgb, var(--accent) 5%, var(--card)); stroke: var(--line); stroke-width: 1; }
