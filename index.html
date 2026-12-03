@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Yosen Lin</title>
 <meta name="description" content="Yosen Lin: MS ECE at CMU. GPU performance, parallel computing, LLM inference and systems software.">
-<link rel="stylesheet" href="style.css?v=33">
+<link rel="stylesheet" href="style.css?v=34">
 </head>
 <body>
 <div class="layout">
@@ -133,7 +133,7 @@
         <div class="card-main">
         <h3>FPGA Batch-1 FC Layer Accelerator</h3>
           <div class="date">Oct 2026 – Present · <span class="status wip">In progress</span></div>
-          <p>A batch-1 LLM decode step is a matrix-vector product, so its speed is set by memory, not math. I built that layer on an Ultra96-V2 FPGA, measured it across weight precisions and AXI port widths, and found where the DRAM wall is. A simple bandwidth model explains every point.</p>
+          <p>A batch-1 LLM decode step is a matrix-vector product, so its speed is set by memory, not math. This project built that layer on an Ultra96-V2 FPGA, measured it across weight precisions and AXI port widths, and found where the DRAM wall is. A simple bandwidth model explains every point.</p>
           <div class="stats"><div><b>57%</b><span>of LPDDR4 peak: the DRAM wall</span></div><div><b>&lt;8%</b><span>bandwidth model error</span></div><div><b>7.19 ms</b><span>read-probe = full kernel</span></div></div>
           <ul class="tags"><li>Vitis HLS</li><li>C++</li><li>Python</li></ul>
         </div>
